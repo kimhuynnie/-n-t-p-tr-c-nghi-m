@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Diary - Toán kinh tế 1</title>
+
+<style>
+:root {
+  --pink: #e98eaf;
+  --light: #fff2f7;
+  --dark: #75465b;
+  --border: #f3d5e1;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff8fb;
+  color: var(--dark);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(135deg, #f8c9da, #fceaf1);
+  padding: 25px 18px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+header p {
+  margin: 0;
+  font-size: 14px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 17px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px #e9b9ca22;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+
+.exam-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.exam-btn {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--dark);
+  padding: 12px 4px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.exam-btn.active,
+.answer-btn.selected {
+  background: var(--pink);
+  color: white;
+  border-color: var(--pink);
+}
+
+.progress {
+  height: 9px;
+  background: #f9e4ed;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--pink);
+  transition: .2s;
+}
+
+.small {
+  font-size: 13px;
+  color: #987487;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.pdf-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.soft-btn {
+  background: var(--light);
+  color: var(--dark);
+  border: 1px solid var(--border);
+  padding: 10px 13px;
+  border-radius: 10px;
+}
+
+.question-number {
+  font-size: 13px;
+  color: #a77b90;
+  margin-bottom: 8px;
+}
+
+.question-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.answer-btn {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 5px;
+  background: white;
+  color: var(--dark);
+  font-weight: bold;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.nav button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--pink);
+  color: white;
+  font-weight: bold;
+}
+
+.nav button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.number-btn {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 9px;
+  padding: 11px 3px;
+  color: var(--dark);
+}
+
+.number-btn.done {
+  background: #f8dce7;
+  border-color: #e9a8c0;
+}
+
+.number-btn.current {
+  outline: 2px solid var(--pink);
+  font-weight: bold;
+}
+
+.reset-btn {
+  background: white;
+  color: #c05b7d;
+  border: 1px solid #e9b2c7;
+  padding: 11px 14px;
+  border-radius: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #b18a9c;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  main { padding: 11px; }
+  .card { padding: 14px; }
+  .pdf-frame { height: 330px; }
+  .exam-tabs { gap: 5px; }
+  .exam-btn { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>♡ Study Diary ♡</h1>
+  <p>Góc luyện đề Toán kinh tế 1 · MAE701</p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Chọn đề thi</h2>
+    <div class="exam-tabs" id="examTabs"></div>
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="small" id="progressText">Đã hoàn thành 0/20 câu</div>
+  </section>
+
+  <section class="card">
+    <h2>📖 Đề thi gốc</h2>
+    <p class="small">
+      Xem nội dung và công thức trong PDF, sau đó chọn đáp án ở phần bên dưới.
+    </p>
+    <iframe
+      class="pdf-frame"
+      id="pdfViewer"
+      title="Đề thi PDF"
+      src="TKT1_5_De_thi_thu(2).pdf#page=1">
+    </iframe>
+    <div class="pdf-actions">
+      <button class="soft-btn" onclick="openPDF()">
+        Mở PDF riêng
+      </button>
+      <button class="soft-btn" onclick="changePDFPage(-1)">
+        Trang trước
+      </button>
+      <button class="soft-btn" onclick="changePDFPage(1)">
+        Trang sau
+      </button>
+    </div>
+    <p class="small" id="pageText">Trang PDF: 1</p>
+  </section>
+
+  <section class="card">
+    <div class="question-number" id="questionNumber">
+      ĐỀ 1 · CÂU 1/20
+    </div>
+    <div class="question-title">
+      Chọn đáp án của câu này
+    </div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="nav">
+      <button id="prevBtn" onclick="moveQuestion(-1)">
+        ← Câu trước
+      </button>
+      <button id="nextBtn" onclick="moveQuestion(1)">
+        Câu sau →
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📝 Danh sách câu hỏi</h2>
+    <p class="small">
+      Màu hồng nhạt: đã chọn đáp án · Viền đậm: câu đang xem
+    </p>
+    <div class="question-grid" id="questionGrid"></div>
+  </section>
+
+  <section class="card">
+    <h2>Hoàn thành bài luyện tập</h2>
+    <p class="small" id="summary">
+      Bé đã chọn 0/20 câu.
+    </p>
+    <button class="reset-btn" onclick="resetExam()">
+      Làm lại đề này
+    </button>
+    <p class="small" style="margin-top:12px">
+      Chức năng chấm điểm sẽ được bổ sung khi có đáp án chuẩn.
+      Website chưa tự tạo đáp án để tránh chấm sai.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  Made for studying with love ♡
+</footer>
+
+<script>
+const TOTAL_EXAMS = 5;
+const TOTAL_QUESTIONS = 20;
+const STORAGE_KEY = "studyDiaryMAE701";
+
+let currentExam = 0;
+let currentQuestion = 0;
+let pdfPage = 1;
+
+let saved = {};
+
+try {
+  saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+} catch (e) {
+  saved = {};
+}
+
+function examData() {
+  if (!saved[currentExam]) {
+    saved[currentExam] = {};
+  }
+  return saved[currentExam];
+}
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+}
+
+function renderTabs() {
+  const box = document.getElementById("examTabs");
+  box.innerHTML = "";
+
+  for (let i = 0; i < TOTAL_EXAMS; i++) {
+    const btn = document.createElement("button");
+    btn.className = "exam-btn" +
+      (i === currentExam ? " active" : "");
+    btn.textContent = "Đề " + (i + 1);
+
+    btn.onclick = () => {
+      currentExam = i;
+      currentQuestion = 0;
+      pdfPage = i * 3 + 1;
+      updatePDF();
+      render();
+    };
+
+    box.appendChild(btn);
+  }
+}
+
+function renderAnswers() {
+  const box = document.getElementById("answers");
+  box.innerHTML = "";
+
+  const selected = examData()[currentQuestion];
+
+  ["A", "B", "C", "D"].forEach(answer => {
+    const btn = document.createElement("button");
+    btn.className = "answer-btn" +
+      (selected === answer ? " selected" : "");
+    btn.textContent = answer;
+
+    btn.onclick = () => {
+      examData()[currentQuestion] = answer;
+      save();
+      render();
+    };
+
+    box.appendChild(btn);
+  });
+}
+
+function renderGrid() {
+  const box = document.getElementById("questionGrid");
+  box.innerHTML = "";
+
+  for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+    const btn = document.createElement("button");
+    const selected = examData()[i];
+
+    btn.className = "number-btn" +
+      (selected ? " done" : "") +
+      (i === currentQuestion ? " current" : "");
+
+    btn.textContent = i + 1;
+    btn.onclick = () => {
+      currentQuestion = i;
+      render();
+    };
+
+    box.appendChild(btn);
+  }
+}
+
+function renderProgress() {
+  const count = Object.keys(examData()).length;
+  const percent = count / TOTAL_QUESTIONS * 100;
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+
+  document.getElementById("progressText").textContent =
+    `Đã chọn ${count}/${TOTAL_QUESTIONS} câu`;
+
+  document.getElementById("summary").textContent =
+    `Bé đã chọn ${count}/${TOTAL_QUESTIONS} câu.`;
+}
+
+function renderQuestion() {
+  document.getElementById("questionNumber").textContent =
+    `ĐỀ ${currentExam + 1} · CÂU ${currentQuestion + 1}/${TOTAL_QUESTIONS}`;
+
+  document.getElementById("prevBtn").disabled =
+    currentQuestion === 0;
+
+  document.getElementById("nextBtn").disabled =
+    currentQuestion === TOTAL_QUESTIONS - 1;
+}
+
+function render() {
+  renderTabs();
+  renderAnswers();
+  renderGrid();
+  renderProgress();
+  renderQuestion();
+}
+
+function moveQuestion(direction) {
+  currentQuestion = Math.max(
+    0,
+    Math.min(TOTAL_QUESTIONS - 1, currentQuestion + direction)
+  );
+  render();
+}
+
+function resetExam() {
+  if (!confirm("Bé muốn xóa đáp án của đề này chứ?")) {
+    return;
+  }
+
+  delete saved[currentExam];
+  currentQuestion = 0;
+  save();
+  render();
+}
+
+function updatePDF() {
+  document.getElementById("pdfViewer").src =
+    "TKT1_5_De_thi_thu(2).pdf#page=" + pdfPage;
+
+  document.getElementById("pageText").textContent =
+    "Trang PDF: " + pdfPage;
+}
+
+function changePDFPage(direction) {
+  pdfPage = Math.max(1, Math.min(15, pdfPage + direction));
+  updatePDF();
+}
+
+function openPDF() {
+  window.open("TKT1_5_De_thi_thu(2).pdf", "_blank");
+}
+
+render();
+updatePDF();
+</script>
+
+</body>
+</html>
